@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schroeder&#39;s Flowers &middot; Before vs After &middot; AG1 Consulting</title>
+<meta name="description" content="127 years on Webster Avenue. Five generations from Carl Meier to Brian Schroeder. WUMFA Grower of the Year 2017. Site returns 403 to AI crawlers. The heritage is real, AI search just cannot read any of it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --leaf: #2f5a3a;
+  --leaf-deep: #1f3d27;
+  --leaf-soft: #4a7458;
+  --cream: #f7f2e9;
+  --bone: #ede4d3;
+  --paper: #faf6ee;
+  --rose: #b56374;
+  --rose-soft: #d39aa6;
+  --gold: #b18a4a;
+  --gold-deep: #8a6936;
+  --ink: #1c1a16;
+  --ink-soft: #4a4640;
+  --line: #d6cab4;
+  --green: #4a7458;
+  --red-x: #b23a3a;
+  --white: #ffffff;
+  --display: 'Bebas Neue', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--leaf-deep); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+.topbar { background: var(--leaf-deep); color: var(--cream); padding: 11px 0; font-size: 13px; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.topbar-tag { color: var(--gold); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; font-size: 11px; }
+
+.hero { padding: 96px 0 72px; background: var(--cream); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 5%; right: -10%; width: 700px; height: 700px; background: radial-gradient(circle, rgba(181, 99, 116, 0.16), transparent 65%); filter: blur(60px); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -200px; left: -8%; width: 540px; height: 540px; background: radial-gradient(circle, rgba(47, 90, 58, 0.14), transparent 65%); filter: blur(50px); pointer-events: none; }
+.hero-grid { max-width: 1020px; margin: 0 auto; position: relative; z-index: 2; }
+.eyebrow { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--rose); font-weight: 700; margin-bottom: 22px; display: block; }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(42px, 6.2vw, 80px); line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 28px; color: var(--leaf-deep); }
+.hero h1 em { font-style: italic; color: var(--rose); }
+.hero p { color: var(--ink-soft); font-size: 18px; max-width: 720px; line-height: 1.6; }
+
+.section { padding: 80px 0; position: relative; }
+.section.alt { background: var(--paper); }
+.section.dark { background: var(--leaf-deep); color: var(--cream); }
+.section.dark .section-title { color: var(--white); }
+.section.dark .section-sub { color: rgba(247, 242, 233, 0.78); }
+.section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 54px); letter-spacing: -0.015em; line-height: 1.06; margin-bottom: 16px; color: var(--leaf-deep); }
+.section-title em { font-style: italic; color: var(--rose); }
+.section.dark .section-title em { color: var(--rose-soft); }
+.section-sub { color: var(--ink-soft); font-size: 17px; margin-bottom: 56px; max-width: 720px; line-height: 1.65; }
+
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.compare-card { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--white); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.compare-card:hover { border-color: var(--leaf); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(31, 61, 39, 0.12); }
+.compare-label { padding: 16px 24px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; }
+.compare-label.current { background: rgba(178, 58, 58, 0.08); color: var(--red-x); border-bottom: 1px solid rgba(178, 58, 58, 0.18); }
+.compare-label.new { background: rgba(181, 99, 116, 0.10); color: var(--rose); border-bottom: 1px solid var(--line); }
+.compare-preview { aspect-ratio: 16/10; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.compare-preview-content { position: relative; z-index: 2; text-align: center; padding: 32px; }
+.compare-preview-content h3 { font-family: var(--serif); font-style: italic; font-size: 32px; font-weight: 600; }
+.compare-preview-content p { font-size: 14px; margin-top: 10px; }
+.compare-preview.current-bg { background: linear-gradient(135deg, var(--bone), var(--cream)); }
+.compare-preview.current-bg .compare-preview-content h3 { color: var(--leaf-deep); }
+.compare-preview.current-bg .compare-preview-content p { color: var(--ink-soft); }
+.compare-preview.new-bg { background: linear-gradient(135deg, var(--leaf) 0%, var(--leaf-deep) 100%); }
+.compare-preview.new-bg .compare-preview-content h3 { color: var(--rose-soft); }
+.compare-preview.new-bg .compare-preview-content p { color: rgba(255,255,255,0.78); }
+.compare-body { padding: 28px 32px; }
+.compare-body h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; margin-bottom: 8px; color: var(--leaf-deep); }
+.compare-body p { color: var(--ink-soft); font-size: 14px; margin-bottom: 20px; line-height: 1.7; }
+.compare-body ul { list-style: none; margin-bottom: 24px; }
+.compare-body li { padding: 6px 0; font-size: 14px; color: var(--ink-soft); display: flex; align-items: flex-start; gap: 10px; }
+.compare-body li::before { font-size: 12px; margin-top: 2px; flex-shrink: 0; font-weight: 700; }
+.current li::before { content: '\2717'; color: var(--red-x); }
+.new li::before { content: '\2713'; color: var(--green); }
+.compare-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.25s; }
+.cta-current { border: 1px solid rgba(178, 58, 58, 0.4); color: var(--red-x); }
+.cta-current:hover { background: rgba(178, 58, 58, 0.06); }
+.cta-new { background: var(--leaf); color: var(--white); }
+.cta-new:hover { background: var(--leaf-deep); }
+
+.bombshell-section { background: var(--leaf-deep); color: var(--cream); }
+.bombshell-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: center; }
+.bombshell-stat { font-family: 'Courier New', monospace; font-size: clamp(64px, 9vw, 140px); font-weight: 700; line-height: 1.05; color: var(--gold); letter-spacing: -0.02em; }
+.bombshell-stat-label { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(247, 242, 233, 0.55); margin-top: 18px; }
+.bombshell-content h2 { font-family: var(--serif); font-size: clamp(32px, 4vw, 54px); font-weight: 600; line-height: 1.06; margin-bottom: 24px; color: var(--white); }
+.bombshell-content h2 em { font-style: italic; color: var(--rose-soft); }
+.bombshell-content p { color: rgba(247, 242, 233, 0.85); font-size: 17px; line-height: 1.75; margin-bottom: 16px; }
+.bombshell-content p strong { color: var(--white); font-weight: 600; }
+
+.heritage-section { background: var(--cream); position: relative; }
+.heritage-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 44px; }
+.heritage-card { padding: 26px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 6px; text-align: center; transition: all 0.3s; }
+.heritage-card.you { background: var(--leaf-deep); color: var(--cream); border-color: var(--leaf-deep); }
+.heritage-card .year { font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1; margin-bottom: 12px; color: var(--leaf-deep); }
+.heritage-card.you .year { color: var(--gold); }
+.heritage-card .name { font-size: 13px; font-weight: 600; color: var(--ink-soft); line-height: 1.3; }
+.heritage-card.you .name { color: var(--white); }
+.heritage-card .rank { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-top: 8px; opacity: 0.75; }
+.heritage-card.you .rank { color: rgba(255,255,255,0.65); }
+@media (max-width: 1024px) {
+  .heritage-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.plan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+.plan-card { padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: 6px; transition: all 0.3s; position: relative; }
+.plan-card:hover { border-color: var(--leaf); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(31, 61, 39, 0.10); }
+.plan-num { font-family: var(--serif); font-style: italic; font-size: 13px; color: var(--gold-deep); font-weight: 600; margin-bottom: 16px; display: block; letter-spacing: 0.05em; }
+.plan-card h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.15; margin-bottom: 12px; color: var(--leaf-deep); }
+.plan-card p { color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
+.plan-week { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose); font-weight: 700; margin-top: 16px; display: inline-block; }
+
+.scorecard { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--white); }
+.scorecard-header { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 22px 32px; background: var(--bone); border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: var(--ink-soft); }
+.scorecard-row { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 18px 32px; border-bottom: 1px solid var(--line); align-items: center; }
+.scorecard-row:last-child { border-bottom: none; }
+.scorecard-row:hover { background: var(--paper); }
+.scorecard-label { font-size: 15px; color: var(--leaf-deep); }
+.scorecard-cell { font-size: 14px; }
+.scorecard-cell.current { color: var(--red-x); }
+.scorecard-cell.new { color: var(--green); font-weight: 700; }
+
+.cta-section { padding: 120px 0; text-align: center; background: var(--cream); }
+.cta-section h2 { font-family: var(--serif); font-size: clamp(36px, 5vw, 62px); font-weight: 600; letter-spacing: -0.015em; margin-bottom: 24px; line-height: 1.05; color: var(--leaf-deep); }
+.cta-section h2 em { font-style: italic; color: var(--rose); }
+.cta-section p { color: var(--ink-soft); font-size: 17px; margin-bottom: 40px; max-width: 620px; margin-left: auto; margin-right: auto; line-height: 1.65; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-button { display: inline-flex; align-items: center; gap: 8px; padding: 18px 36px; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.25s; }
+.cta-button.primary { background: var(--leaf); color: var(--white); }
+.cta-button.primary:hover { background: var(--leaf-deep); transform: translateY(-2px); }
+.cta-button.ghost { border: 1px solid var(--line); color: var(--leaf-deep); background: var(--white); }
+.cta-button.ghost:hover { border-color: var(--leaf); }
+
+footer { padding: 32px 0; border-top: 1px solid var(--line); text-align: center; font-size: 12px; color: var(--ink-soft); background: var(--paper); }
+footer a { color: var(--leaf-deep); }
+
+@media (max-width: 1024px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .bombshell-grid { grid-template-columns: 1fr; gap: 32px; }
+  .plan-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .plan-grid { grid-template-columns: 1fr; }
+  .scorecard-header, .scorecard-row { grid-template-columns: 1.5fr 1fr 1fr; padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="topbar-tag">Search Audit Report &middot; Prepared by AG1 Consulting</span>
+    <span>For Charles &#43; Brian Schroeder</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <span class="eyebrow">Prepared for Schroeder&#39;s Flowers &middot; AG1 Consulting</span>
+      <h1>127 years on Webster Avenue.<br>Five generations.<br>The website blocks <em>AI search.</em></h1>
+      <p>What schroederflowers.com looks like to a Green Bay family searching for a same-day wedding bouquet or a funeral spray, versus what 90 days of schema, neighborhood pages, and a 5-generation heritage funnel could deliver. The 1899 founding is real. The WUMFA Grower of the Year award is real. The same-day delivery is real. AI search just cannot read any of it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Schroeder&#39;s: <em>before vs after</em></h2>
+    <p class="section-sub">Same 1530 South Webster Avenue. Same Schroeder family. Same five generations from Carl Meier to Brian Schroeder. Two very different chances of being found by the next family that needs flowers tonight.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-label current">Today &middot; Live Site</div>
+        <div class="compare-preview current-bg">
+          <div class="compare-preview-content">
+            <h3>schroederflowers.com</h3>
+            <p>Currently live &middot; Click to view</p>
+          </div>
+        </div>
+        <div class="compare-body current">
+          <h4>What is there now</h4>
+          <p>The 127-year story exists. The Carl Meier founding exists. The 1907 Schroeder marriage exists. The WUMFA Grower of the Year 2017 award exists. None of it surfaces in the AI search infrastructure that decides which Green Bay florist gets the order tonight.</p>
+          <ul>
+            <li>Site returns 403 Forbidden to AI crawlers (ChatGPT, Perplexity, Google AI Overview cannot read it)</li>
+            <li>No Florist or LocalBusiness JSON-LD schema detected</li>
+            <li>No Person schema for any of the five generations from Carl Meier to Brian Schroeder</li>
+            <li>WUMFA Grower of the Year 2017 award not in Award schema or visible above the fold</li>
+            <li>No dedicated /wedding-flowers-green-bay landing page with Florist + Service schema</li>
+            <li>No dedicated /funeral-flowers-green-bay or /sympathy-flowers landing page</li>
+            <li>No /garden-center landing page despite the business being a garden center since the 1940s</li>
+            <li>No same-day delivery AreaServed schema covering Allouez, De Pere, Howard, Suamico, Bellevue, Ashwaubenon, Hobart</li>
+          </ul>
+          <a href="https://www.schroederflowers.com/" target="_blank" rel="noopener" class="compare-cta cta-current">View Live Site &rarr;</a>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-label new">Proposed &middot; A&plus; Rebuild</div>
+        <div class="compare-preview new-bg">
+          <div class="compare-preview-content">
+            <h3>Schroeder&#39;s, reimagined</h3>
+            <p>Click to explore the demo &rarr;</p>
+          </div>
+        </div>
+        <div class="compare-body new">
+          <h4>What we would ship</h4>
+          <p>A schema-and-funnel rebuild that surfaces 127 years of heritage, captures the wedding and funeral and same-day-delivery search traffic, and unblocks AI search engines so families researching florists in Green Bay actually find Schroeder&#39;s.</p>
+          <ul>
+            <li>403 block removed; AI crawlers (ChatGPT, Perplexity, Google AI Overview) can read the site</li>
+            <li>Full Florist + LocalBusiness + Organization + Place JSON-LD schema</li>
+            <li>Person schema for Carl Meier, Otto Schroeder Sr., Otto Schroeder Jr., Charles, Brian (all five generations)</li>
+            <li>Award schema citing WUMFA Grower of the Year 2017 and the 2019 anniversary press coverage</li>
+            <li>Dedicated /wedding-flowers-green-bay page with Service + FAQ schema</li>
+            <li>Dedicated /funeral-flowers-green-bay page with same-day funeral home delivery schema</li>
+            <li>Dedicated /sympathy-flowers and /garden-center pages with neighborhood targeting</li>
+            <li>Same-day delivery AreaServed schema covering all eight Greater Green Bay zones</li>
+            <li>Deploys in less than 7 days from kickoff</li>
+          </ul>
+          <a href="../" class="compare-cta cta-new">Open the Demo &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bombshell-section">
+  <div class="container">
+    <div class="bombshell-grid">
+      <div>
+        <div class="bombshell-stat">403</div>
+        <div class="bombshell-stat-label">HTTP response to AI search crawlers</div>
+      </div>
+      <div class="bombshell-content">
+        <h2>Your own site is <em>blocking</em> the engines families ask for help finding a florist.</h2>
+        <p>Our automated audit pulled schroederflowers.com on May 13, 2026 and got back a <strong>403 Forbidden</strong> response. That same response code is what ChatGPT, Perplexity, and Google&#39;s AI Overview see when a Green Bay family asks &ldquo;best florist green bay&rdquo; or &ldquo;same day flower delivery green bay wi&rdquo; or &ldquo;wedding florist near me Webster Ave.&rdquo;</p>
+        <p>1-800-Flowers returns 200 OK. Teleflora returns 200 OK. ProFlowers and FTD return 200 OK. The national florist aggregators get cited. <strong>Schroeder&#39;s gets skipped.</strong> Despite being older than every single one of those companies combined. Despite being the only WUMFA-recognized grower in the Green Bay metro. Despite having greenhouses on the same Webster Avenue land since the 1940s. The 403 fix is one configuration change. The structural rebuild that goes around it ships in less than 7 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section heritage-section">
+  <div class="container">
+    <h2 class="section-title">You are <em>older</em> than every national florist Google sends families to.</h2>
+    <p class="section-sub">Heritage is the strongest trust signal in any local category. Schroeder&#39;s is sitting on a 127-year, five-generation, WUMFA-credentialed grower-and-florist combination, and the local search results are held by national wire services and SEO-tuned aggregators. The reason is not merit. It is infrastructure.</p>
+
+    <div class="heritage-grid">
+      <div class="heritage-card you">
+        <div class="year">1899</div>
+        <div class="name">Schroeder&#39;s Flowers</div>
+        <div class="rank">Site 403 to crawlers</div>
+      </div>
+      <div class="heritage-card">
+        <div class="year">1910</div>
+        <div class="name">FTD</div>
+        <div class="rank">Cited by AI</div>
+      </div>
+      <div class="heritage-card">
+        <div class="year">1934</div>
+        <div class="name">Teleflora</div>
+        <div class="rank">Cited by AI</div>
+      </div>
+      <div class="heritage-card">
+        <div class="year">1976</div>
+        <div class="name">1-800-Flowers</div>
+        <div class="rank">Cited by AI</div>
+      </div>
+      <div class="heritage-card">
+        <div class="year">1995</div>
+        <div class="name">ProFlowers</div>
+        <div class="rank">Cited by AI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">The <em>90-day</em> plan.</h2>
+    <p class="section-sub">Four phases. The 403 block is fixed Day 1. Five-generation schema deploys week 1. Wedding, funeral, sympathy, and garden-center landing pages ship by week 4. By day 90, Schroeder&#39;s is in the local pack and the WUMFA-credentialed heritage is the first thing AI search engines see.</p>
+
+    <div class="plan-grid">
+      <div class="plan-card">
+        <span class="plan-num">Phase 01</span>
+        <h4>Unblock + 5-Gen Schema</h4>
+        <p>Remove the 403 to AI crawlers. Deploy Florist + LocalBusiness + Organization + Place schema. Person schema for Carl Meier, Otto Sr., Otto Jr., Charles, and Brian. Award schema for WUMFA 2017.</p>
+        <span class="plan-week">Week 1</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 02</span>
+        <h4>Category Landing Pages</h4>
+        <p>Dedicated /wedding-flowers-green-bay, /funeral-flowers-green-bay, /sympathy-flowers, and /garden-center pages. Each schema-marked. FAQ blocks per page. Same-day delivery AreaServed schema.</p>
+        <span class="plan-week">Weeks 2 to 4</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 03</span>
+        <h4>Garden Center Expansion</h4>
+        <p>Content depth for the garden-center side: zone 5a planting guides, perennials Schroeder&#39;s carries, hanging-basket designs. Captures the half of the business AI search currently does not associate with the brand.</p>
+        <span class="plan-week">Weeks 4 to 8</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 04</span>
+        <h4>Holiday + Same-Day Funnel</h4>
+        <p>Mother&#39;s Day, Valentine&#39;s, Easter, Christmas, and Sweetest Day pages. Same-day-delivery calculator. Neighborhood pages for Allouez, De Pere, Howard, Suamico, Bellevue, Ashwaubenon. Monthly reporting.</p>
+        <span class="plan-week">Weeks 6 to 12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2 class="section-title">The <em>scorecard.</em></h2>
+    <p class="section-sub">Every signal Google&#39;s local pack and AI search engines check, the current schroederflowers.com graded against the 90-day rebuild.</p>
+
+    <div class="scorecard">
+      <div class="scorecard-header">
+        <div>Signal</div>
+        <div>Today</div>
+        <div>After plan</div>
+      </div>
+      <div class="scorecard-row"><div class="scorecard-label">Site readable by AI crawlers (GPTBot, PerplexityBot, ClaudeBot)</div><div class="scorecard-cell current">403 Blocked</div><div class="scorecard-cell new">200 OK</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Florist + LocalBusiness JSON-LD schema</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Full</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Person schema for 5 Schroeder generations</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Award schema citing WUMFA Grower of the Year 2017</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/florist-1899-heritage page (Carl Meier + Otto Sr.)</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/wedding-flowers-green-bay landing page</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/funeral-flowers-green-bay landing page</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/sympathy-flowers schema</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/garden-center landing page</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Same-day delivery AreaServed schema (8 zones)</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">&ldquo;Florist green bay&rdquo; local pack</div><div class="scorecard-cell current">&times; Missing</div><div class="scorecard-cell new">Top 3 target</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">AI Overview citation rate</div><div class="scorecard-cell current">0 (blocked)</div><div class="scorecard-cell new">Cited</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Heritage positioning (&ldquo;oldest florist Green Bay&rdquo;)</div><div class="scorecard-cell current">Buried</div><div class="scorecard-cell new">Hero</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Performance gate (Core Web Vitals + LCP &lt; 2.5s)</div><div class="scorecard-cell current">Unverified</div><div class="scorecard-cell new">Passed</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Design tier</div><div class="scorecard-cell current">C&plus;</div><div class="scorecard-cell new">A&plus;</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>The next Green Bay family who orders flowers tonight<br>should be able to <em>find</em> you.</h2>
+    <p>Right now, ChatGPT is sending them to 1-800-Flowers, which opened 77 years after Carl Meier started Meier Floral on the corner of Pine and Jefferson. Ninety days from now, that changes.</p>
+    <div class="cta-buttons">
+      <a href="mailto:info&#64;andreicopy.net" class="cta-button primary">Reply to the Strategy Note &rarr;</a>
+      <a href="../" class="cta-button ghost">Open the Demo &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>AG1 Consulting &middot; Andrei Givero &middot; info&#64;andreicopy.net &middot; <a href="https://andrei170.github.io/ag1/">andrei170.github.io/ag1</a></span>
+</footer>
+
+</body>
+</html>
